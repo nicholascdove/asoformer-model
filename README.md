@@ -36,4 +36,25 @@ Convert RNA input with `to_dna()` first.
 | `data.py` | ASO Atlas fold loading and the manuscript's filters |
 | `paths.py` | Resolves `ASOFORMER_DATA` and `ASOFORMER_PRIVATE_DATA` |
 
+## Predicting for a set of inputs
+
+Score a CSV of ASO/target pairs with a trained checkpoint (the published checkpoints are
+in the [full repository](https://github.com/nicholascdove/asoformer)):
+
+```bash
+python -m asoformer.predict \
+    --checkpoint checkpoints/asoformer_random.pt \
+    --input my_asos.csv \
+    --out predictions.csv
+```
+
+The input CSV needs `aso_seq_5_to_3`, `ss_aso_5_to_3`, `target_seq_5_to_3` and
+`ss_target_5_to_3` (sequences 5'->3', structures in dot-bracket, each the same length as
+its sequence). `sugar_mods` and `backbone_mods` are optional, given as Python list
+literals with exactly one token per nucleotide. RNA input is converted to DNA
+automatically.
+
+The output is the input plus a `predicted_inhibition_score` column, a fraction rather than
+a percent. Use `--device cuda` and `--batch-size` to tune speed.
+
 
