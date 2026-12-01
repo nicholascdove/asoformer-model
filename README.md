@@ -38,8 +38,7 @@ Convert RNA input with `to_dna()` first.
 
 ## Predicting for a set of inputs
 
-Score a CSV of ASO/target pairs with a trained checkpoint (the published checkpoints are
-in the [full repository](https://github.com/nicholascdove/asoformer)):
+Score a CSV of ASO/target pairs with a trained checkpoint:
 
 ```bash
 python -m asoformer.predict \
